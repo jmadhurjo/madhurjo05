@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --surface: 250 247 255;
+  --surface-2: 245 238 253;
+  --ink: 38 36 46;
+  --muted: 100 96 114;
+  --line: 232 224 244;
+  --lavender: 196 181 244;
+  --blush: 249 200 222;
+  --accent: 124 58 190;
+  --accent-strong: 98 40 160;
+  color-scheme: light;
+  --font-sans: "Inter Variable";
+  --font-display: "Playfair Display Variable";
+}
+
+:root[data-theme="dark"] {
+  --bg: 18 16 26;
+  --surface: 28 25 40;
+  --surface-2: 38 33 54;
+  --ink: 241 238 248;
+  --muted: 176 170 194;
+  --line: 56 50 78;
+  --lavender: 120 100 190;
+  --blush: 170 100 140;
+  --accent: 196 160 250;
+  --accent-strong: 214 186 255;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-24; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent; }
+  .h2 { @apply mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200; }
+  .btn-primary { @apply btn bg-accent-strong text-white hover:bg-accent; }
+  :root[data-theme="dark"] .btn-primary { @apply text-[#18121f]; }
+  .btn-outline { @apply btn border border-accent/40 text-accent hover:bg-accent/10; }
+  .card { @apply rounded-2xl border border-line bg-surface p-6 shadow-card; }
+}
